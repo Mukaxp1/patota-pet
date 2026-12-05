@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patota Pet — Banho, Tosa & Chamego</title>
+<meta name="description" content="Banho e tosa com carinho de verdade. Agende online em 1 minuto e receba a confirmação no WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* VOICE: barulhento, divertido, confiante
+   IDEA: um caderno de adesivos de pet shop, neo-brutalista
+   PICTURE: quadro de adesivos arrastáveis + cachorro antes/depois
+   COLOUR: amarelo-gema dominante, rosa chiclete, azul piscina, menta; tudo contornado de preto
+   LAYOUT: blocos grossos, sombras duras, rotações leves */
+:root{
+  --y:#FFD23F; --p:#FF7AB8; --b:#4D7CFE; --m:#3DDC97; --o:#FF8A3D;
+  --k:#111111; --w:#FFFDF6; --bg:#FFF6DC;
+  --bd:3px solid var(--k); --sh:6px 6px 0 var(--k); --sh-s:3px 3px 0 var(--k);
+  --disp:'Archivo Black', Impact, 'Arial Black', sans-serif;
+  --sans:'DM Sans', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--k);font:17px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+svg{display:block}
+::selection{background:var(--k);color:var(--y)}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1;letter-spacing:-.01em;text-transform:uppercase}
+h2{font-size:clamp(38px,6vw,76px)}
+.mark{display:inline-block;padding:0 .14em;border:var(--bd);box-shadow:var(--sh-s);transform:rotate(-2deg);margin:.04em 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;background:var(--k);color:var(--w);border:var(--bd);box-shadow:var(--sh);border-radius:14px;font-weight:700;font-size:16px;transition:transform .12s,box-shadow .12s;position:relative}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--k)}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--k)}
+.btn.y{background:var(--y);color:var(--k)}
+.btn.w{background:var(--w);color:var(--k)}
+.btn.p{background:var(--p);color:var(--k)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;background:var(--w);border:var(--bd);border-radius:100px;padding:6px 14px;box-shadow:var(--sh-s)}
+.card{background:var(--w);border:var(--bd);border-radius:22px;box-shadow:var(--sh)}
+.pop{opacity:0;transform:translateY(30px) scale(.96)}
+.pop.in{opacity:1;transform:none;transition:opacity .5s,transform .6s cubic-bezier(.34,1.56,.64,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pop{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<style>
+.top-strip{background:var(--k);color:var(--y);font-weight:700;font-size:14px;text-align:center;padding:8px 12px}
+.nav{position:sticky;top:0;z-index:50;padding:14px 0;background:var(--bg);border-bottom:var(--bd)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:24px;text-transform:uppercase}
+.logo-ico{width:46px;height:46px;background:var(--p);border:var(--bd);border-radius:14px;display:grid;place-items:center;box-shadow:var(--sh-s);transform:rotate(-6deg);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.logo:hover .logo-ico{transform:rotate(8deg) scale(1.08)}
+.links{display:flex;gap:6px}
+.links a{font-weight:700;font-size:15px;padding:8px 14px;border-radius:100px;border:3px solid transparent;transition:all .15s}
+.links a:hover{border-color:var(--k);background:var(--y);box-shadow:var(--sh-s)}
+.nav .btn{padding:11px 18px;font-size:15px}
+.menu-btn{display:none;width:48px;height:48px;border:var(--bd);border-radius:12px;background:var(--y);box-shadow:var(--sh-s);font-family:var(--disp);font-size:20px}
+@media (max-width:920px){.links{display:none}.menu-btn{display:block}.nav .btn{display:none}
+  .links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--y);border-bottom:var(--bd);padding:14px 20px}
+  .links.open a{font-size:22px;font-family:var(--disp);text-transform:uppercase}}
+</style>
+<div class="top-strip">🐾 Agendou pelo site? Ganha perfume premium de brinde no 1º banho</div>
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Patota Pet, início">
+      <span class="logo-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="#111"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10.5" r="2.2"/><circle cx="18.5" cy="10.5" r="2.2"/><circle cx="9" cy="6" r="2.2"/><circle cx="15" cy="6" r="2.2"/></svg></span>
+      Patota Pet
+    </a>
+    <nav class="links" id="links" aria-label="Principal">
+      <a href="#servicos">Serviços</a><a href="#antes-depois">Antes & depois</a><a href="#agendar">Agendar</a><a href="#idade">Idade pet</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a href="#agendar" class="btn y">Agendar banho →</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">≡</button>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<style>
+.hero{padding:56px 0 70px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(50px,7.6vw,112px);line-height:.96;margin:22px 0 26px}
+.hero h1 .m1{background:var(--y)}
+.hero h1 .m2{background:var(--p);transform:rotate(1.5deg)}
+.hero p.lead{font-size:19px;max-width:500px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.proof{display:flex;gap:22px;margin-top:34px;flex-wrap:wrap}
+.proof div{font-weight:700;font-size:14px;line-height:1.3}
+.proof b{display:block;font-family:var(--disp);font-size:30px;font-weight:400}
+.board{position:relative;aspect-ratio:1/1;background:var(--b);border:var(--bd);border-radius:28px;box-shadow:10px 10px 0 var(--k);overflow:hidden;touch-action:none;
+  background-image:radial-gradient(rgba(255,255,255,.22) 2px,transparent 2.5px);background-size:26px 26px}
+.board-hint{position:absolute;left:16px;bottom:16px;z-index:1;background:var(--w);border:var(--bd);border-radius:100px;padding:6px 14px;font-weight:700;font-size:13px;box-shadow:var(--sh-s);pointer-events:none}
+.stk{position:absolute;cursor:grab;user-select:none;-webkit-user-select:none;filter:drop-shadow(5px 5px 0 var(--k));transition:filter .15s,scale .15s;will-change:transform}
+.stk.drag{cursor:grabbing;filter:drop-shadow(10px 12px 0 var(--k));scale:1.08;z-index:10}
+.stk svg{width:100%;height:100%;pointer-events:none}
+.stk.wig{animation:wig 3.5s ease-in-out infinite}
+@keyframes wig{0%,100%{rotate:0deg}50%{rotate:4deg}}
+@media (max-width:920px){.hero-grid{grid-template-columns:1fr}.board{max-width:520px;width:100%;justify-self:center}}
+</style>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">⭐ Banho & tosa em Santo André desde 2018</span>
+      <h1>Banho, tosa & <span class="mark m1">muito</span><br><span class="mark m2">chamego</span></h1>
+      <p class="lead">Seu pet volta cheiroso, macio e feliz da vida. Sem gaiola apertada, sem pressa e com foto no WhatsApp durante o banho.</p>
+      <div class="hero-cta">
+        <a href="#agendar" class="btn">Agendar em 1 minuto →</a>
+        <a href="#servicos" class="btn w">Ver serviços</a>
+      </div>
+      <div class="proof">
+        <div><b>+2.400</b>banhos por ano</div>
+        <div><b>0</b>gaiolas apertadas</div>
+        <div><b>📸</b>foto durante o banho</div>
+      </div>
+    </div>
+    <div class="board pop" id="board" aria-label="Quadro de adesivos: arraste para brincar">
+      <span class="board-hint">✋ arraste os adesivos</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<style>
+.ticker{background:var(--k);color:var(--w);border-block:var(--bd);overflow:hidden;padding:16px 0;transform:rotate(-1deg);margin:0 -10px}
+.ticker-in{display:flex;width:max-content;animation:tk 26s linear infinite}
+.ticker span{font-family:var(--disp);font-size:clamp(22px,3vw,34px);text-transform:uppercase;padding:0 22px;white-space:nowrap}
+.ticker span:nth-child(3n+1){color:var(--y)}.ticker span:nth-child(3n+2){color:var(--p)}.ticker span:nth-child(3n){color:var(--m)}
+@keyframes tk{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-hidden="true"><div class="ticker-in" id="tick"></div></div>
+
+<!-- ============ SERVIÇOS ============ -->
+<style>
+.sec{padding:100px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
+.sec-head p{max-width:400px;font-size:18px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.svc{padding:28px;display:flex;flex-direction:column;gap:12px;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.svc:hover{transform:translate(-4px,-4px) rotate(-1deg);box-shadow:10px 10px 0 var(--k)}
+.svc-ico{width:64px;height:64px;border:var(--bd);border-radius:18px;display:grid;place-items:center;font-size:32px;box-shadow:var(--sh-s)}
+.svc h3{font-size:24px;margin-top:6px}
+.svc p{font-size:16px;flex:1}
+.svc-foot{display:flex;justify-content:space-between;align-items:center;border-top:3px dashed var(--k);padding-top:14px;font-weight:700}
+.svc-foot b{font-family:var(--disp);font-weight:400;font-size:24px;white-space:nowrap}
+.svc-foot small{font-size:13px;font-weight:500}
+@media (max-width:920px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.svc-grid{grid-template-columns:1fr}.sec{padding:70px 0}}
+</style>
+<section class="sec" id="servicos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="pop">O que a gente<br><span class="mark" style="background:var(--m)">faz</span> com amor</h2>
+      <p class="pop">Produtos hipoalergênicos, secagem sem barulho e muita paciência. Os preços são para porte pequeno; o valor exato aparece no agendamento.</p>
+    </div>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- ============ ANTES & DEPOIS ============ -->
+<style>
+.ba{background:var(--p);border-block:var(--bd)}
+.ba-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.ba-grid p{font-size:18px;margin-top:20px;max-width:440px}
+.ba-list{list-style:none;margin-top:26px;display:grid;gap:10px}
+.ba-list li{background:var(--w);border:var(--bd);border-radius:14px;padding:10px 16px;font-weight:700;box-shadow:var(--sh-s);display:flex;gap:10px}
+.cmp{position:relative;aspect-ratio:4/3;border:var(--bd);border-radius:26px;box-shadow:10px 10px 0 var(--k);overflow:hidden;background:var(--w);user-select:none;touch-action:none;cursor:ew-resize}
+.cmp .side{position:absolute;inset:0}
+.cmp .before{background:#C9B79C}
+.cmp .after{background:var(--m);clip-path:inset(0 0 0 50%)}
+.cmp svg{width:100%;height:100%}
+.cmp .lbl{position:absolute;top:16px;font-family:var(--disp);text-transform:uppercase;font-size:16px;background:var(--w);border:var(--bd);border-radius:100px;padding:5px 14px;box-shadow:var(--sh-s)}
+.cmp .before .lbl{left:16px}.cmp .after .lbl{right:16px}
+.handle{position:absolute;top:0;bottom:0;left:50%;width:4px;background:var(--k);transform:translateX(-50%)}
+.handle span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--y);border:var(--bd);box-shadow:var(--sh-s);display:grid;place-items:center;font-family:var(--disp);font-size:18px}
+@media (max-width:920px){.ba-grid{grid-template-columns:1fr}}
+</style>
+<section class="sec ba" id="antes-depois">
+  <div class="wrap ba-grid">
+    <div>
+      <h2 class="pop">Entrou<br><span class="mark" style="background:var(--w)">bagunçado</span>,<br>saiu bonitão</h2>
+      <p class="pop">Arraste a barra e veja a diferença que um banho com tosa completa faz no Paçoca (ilustração).</p>
+      <ul class="ba-list pop"><li>🛁 Banho com shampoo neutro</li><li>✂️ Tosa na tesoura, no padrão da raça</li><li>🎀 Laço ou bandana de brinde</li></ul>
+    </div>
+    <div class="cmp pop" id="cmp" role="slider" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+      <div class="side before">
+        <svg viewBox="0 0 400 300" aria-hidden="true">
+          <ellipse cx="200" cy="270" rx="120" ry="14" fill="#111" opacity=".18"/>
+          <path d="M110 250 l-8-40 14 6 -6-34 16 10 -2-36 18 14 4-34 16 18 10-30 14 24 14-28 10 30 18-20 2 34 18-12-4 34 18-6-8 36 14-2-14 38z" fill="#8A6A45" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M138 140 l-6-30 16 8 0-30 16 14 8-28 14 22 14-26 10 26 16-22 4 30 16-12-2 30 16-4-10 30z" fill="#8A6A45" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M130 110 l-24 40 10 0 -12 30 26-24z M270 110 l24 40 -10 0 12 30 -26-24z" fill="#6B4E30" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="178" cy="140" r="6" fill="#111"/><circle cx="222" cy="140" r="6" fill="#111"/>
+          <path d="M150 128 l20 4 M250 128 l-20 4" stroke="#6B4E30" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="200" cy="162" rx="11" ry="8" fill="#111"/>
+          <path d="M188 178 q12 6 24 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g fill="#6B4E30"><circle cx="150" cy="210" r="5"/><circle cx="250" cy="226" r="4"/><circle cx="200" cy="236" r="5"/></g>
+          <path d="M300 200 q30-20 20-50" stroke="#8A6A45" stroke-width="16" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="lbl">Antes</span>
+      </div>
+      <div class="side after" id="after">
+        <svg viewBox="0 0 400 300" aria-hidden="true">
+          <ellipse cx="200" cy="270" rx="110" ry="14" fill="#111" opacity=".18"/>
+          <path d="M300 205 q34-14 28-52" stroke="#E7C79B" stroke-width="16" fill="none" stroke-linecap="round"/><circle cx="328" cy="150" r="14" fill="#F6E3C4" stroke="#111" stroke-width="4"/>
+          <rect x="128" y="176" width="144" height="88" rx="44" fill="#E7C79B" stroke="#111" stroke-width="4"/>
+          <rect x="146" y="236" width="24" height="34" rx="12" fill="#E7C79B" stroke="#111" stroke-width="4"/><rect x="230" y="236" width="24" height="34" rx="12" fill="#E7C79B" stroke="#111" stroke-width="4"/>
+          <circle cx="200" cy="138" r="56" fill="#F6E3C4" stroke="#111" stroke-width="4"/>
+          <ellipse cx="146" cy="138" rx="18" ry="34" fill="#E7C79B" stroke="#111" stroke-width="4" transform="rotate(14 146 138)"/>
+          <ellipse cx="254" cy="138" rx="18" ry="34" fill="#E7C79B" stroke="#111" stroke-width="4" transform="rotate(-14 254 138)"/>
+          <path d="M170 136 q8-10 16 0 M214 136 q8-10 16 0" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="200" cy="158" rx="11" ry="8" fill="#111"/>
+          <path d="M184 172 q16 14 32 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M196 178 q4 14 8 0" fill="#FF7AB8" stroke="#111" stroke-width="3"/>
+          <circle cx="170" cy="162" r="7" fill="#FF7AB8" opacity=".6"/><circle cx="230" cy="162" r="7" fill="#FF7AB8" opacity=".6"/>
+          <path d="M176 92 l24 12 24-12 v24 l-24-12 -24 12z" fill="#FF7AB8" stroke="#111" stroke-width="4" stroke-linejoin="round"/><circle cx="200" cy="104" r="6" fill="#FFD23F" stroke="#111" stroke-width="3"/>
+          <g fill="#fff" stroke="#111" stroke-width="3"><path d="M96 70 l6 14 14 6 -14 6 -6 14 -6-14 -14-6 14-6z"/><path d="M312 64 l4 9 9 4 -9 4 -4 9 -4-9 -9-4 9-4z"/><path d="M90 200 l4 9 9 4 -9 4 -4 9 -4-9 -9-4 9-4z"/></g>
+        </svg>
+        <span class="lbl">Depois</span>
+      </div>
+      <div class="handle" id="handle"><span>↔</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AGENDAMENTO ============ -->
+<style>
+.book-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:start}
+.book{padding:32px}
+.stepper{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap}
+.stepper span{font-weight:700;font-size:14px;padding:7px 14px;border:var(--bd);border-radius:100px;background:var(--w);transition:all .2s}
+.stepper span.on{background:var(--y);box-shadow:var(--sh-s)}
+.stepper span.done{background:var(--m)}
+.q{font-family:var(--disp);text-transform:uppercase;font-size:clamp(22px,2.6vw,30px);margin-bottom:18px}
+.opts{display:grid;gap:12px}
+.opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{border:var(--bd);border-radius:16px;padding:16px;text-align:left;background:var(--w);transition:transform .12s,box-shadow .12s,background .15s;min-height:44px;display:flex;flex-direction:column;gap:2px}
+.opt:hover{transform:translate(-2px,-2px);box-shadow:var(--sh-s)}
+.opt.on{background:var(--y);box-shadow:var(--sh-s);transform:translate(-2px,-2px)}
+.opt .big{font-size:30px}
+.opt b{font-weight:700;font-size:17px}
+.opt small{font-size:14px}
+.opt .row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%}
+.opt .pr{font-family:var(--disp);font-size:18px;white-space:nowrap}
+.addons{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{border:var(--bd);border-radius:100px;padding:9px 16px;font-weight:700;font-size:15px;background:var(--w);transition:all .12s;min-height:44px}
+.chip.on{background:var(--p);box-shadow:var(--sh-s);transform:translate(-2px,-2px)}
+.dates{display:flex;gap:10px;overflow-x:auto;padding:4px 8px 12px 2px;scroll-snap-type:x mandatory}
+.date{flex:none;width:76px;border:var(--bd);border-radius:16px;padding:10px 6px;text-align:center;background:var(--w);scroll-snap-align:start;transition:all .12s}
+.date small{display:block;font-weight:700;font-size:12px;text-transform:uppercase}
+.date b{display:block;font-family:var(--disp);font-size:28px;font-weight:400;line-height:1.1}
+.date.on{background:var(--b);color:var(--w);box-shadow:var(--sh-s);transform:translate(-2px,-2px)}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+.slot{border:var(--bd);border-radius:12px;padding:10px 4px;font-weight:700;background:var(--w);transition:all .12s;min-height:44px}
+.slot.on{background:var(--k);color:var(--y)}
+.slot:disabled{background:repeating-linear-gradient(45deg,#eee 0 6px,#ddd 6px 12px);color:#888;cursor:not-allowed;text-decoration:line-through}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font-weight:700;font-size:15px}
+.field input{border:var(--bd);border-radius:14px;padding:14px 16px;font-size:16px;background:var(--w);outline:none;transition:box-shadow .12s}
+.field input:focus{box-shadow:var(--sh-s);background:#FFFBEA}
+.nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+.nav-row .btn[disabled]{opacity:.45;pointer-events:none}
+.err{color:#C4123A;font-weight:700;font-size:14px;margin-top:10px;min-height:20px}
+.step{display:none}.step.on{display:block;animation:st .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes st{from{opacity:0;transform:translateX(24px)}}
+.summary{padding:28px;background:var(--y);position:sticky;top:110px}
+.summary h3{font-size:26px;margin-bottom:16px}
+.sum-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:2px dashed var(--k);font-size:15px}
+.sum-row span:first-child{font-weight:700}
+.sum-row span:last-child{text-align:right}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}
+.sum-total b{font-family:var(--disp);font-size:42px;font-weight:400;white-space:nowrap}
+.sum-note{font-size:13px;margin-top:10px}
+.done-box{text-align:center;padding:20px 0}
+.done-box .big{font-size:64px}
+@media (max-width:920px){.book-grid{grid-template-columns:1fr}.summary{position:relative;top:0}}
+@media (max-width:600px){.opts.c3,.opts.c2{grid-template-columns:1fr}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.book,.summary{padding:22px}}
+</style>
+<section class="sec" id="agendar">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="pop">Agende em<br><span class="mark" style="background:var(--b);color:var(--w)">1 minuto</span></h2>
+      <p class="pop">Escolha tudo aqui e confirme pelo WhatsApp. Sem ligação, sem espera, sem complicação.</p>
+    </div>
+    <div class="book-grid">
+      <div class="card book pop">
+        <div class="stepper" id="stepper"><span>1 · Pet</span><span>2 · Serviço</span><span>3 · Dia e hora</span><span>4 · Seus dados</span></div>
+
+        <div class="step" data-s="0">
+          <p class="q">Quem vem tomar banho?</p>
+          <div class="opts c2" id="optSpecies"></div>
+          <p class="q" style="margin-top:28px" id="sizeQ">Qual o porte?</p>
+          <div class="opts c3" id="optSize"></div>
+        </div>
+
+        <div class="step" data-s="1">
+          <p class="q">Escolha o serviço</p>
+          <div class="opts" id="optSvc"></div>
+          <p class="q" style="margin-top:28px;font-size:20px">Quer um mimo extra?</p>
+          <div class="addons" id="optAdd"></div>
+        </div>
+
+        <div class="step" data-s="2">
+          <p class="q">Que dia fica bom?</p>
+          <div class="dates" id="optDate"></div>
+          <p class="q" style="margin-top:22px;font-size:20px">E o horário?</p>
+          <div class="slots" id="optSlot"></div>
+        </div>
+
+        <div class="step" data-s="3">
+          <p class="q">Quase lá!</p>
+          <div class="field"><label for="fTutor">Seu nome</label><input id="fTutor" autocomplete="name" placeholder="Ex.: Marina"></div>
+          <div class="field"><label for="fPet">Nome do pet</label><input id="fPet" placeholder="Ex.: Paçoca"></div>
+          <div class="field"><label for="fObs">Alguma observação? (opcional)</label><input id="fObs" placeholder="Ex.: tem medo de secador"></div>
+        </div>
+
+        <div class="step" data-s="4">
+          <div class="done-box"><div class="big">🎉</div><p class="q" style="margin:10px 0">Pedido montado!</p><p>Abrimos o WhatsApp com tudo preenchido. É só enviar a mensagem que a gente confirma rapidinho.</p>
+          <div style="display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap"><a class="btn" id="waAgain" href="#" target="_blank" rel="noopener">Abrir WhatsApp de novo</a><button class="btn w" id="restart">Novo agendamento</button></div></div>
+        </div>
+
+        <p class="err" id="err" role="alert"></p>
+        <div class="nav-row" id="navRow">
+          <button class="btn w" id="prev">← Voltar</button>
+          <button class="btn" id="next">Continuar →</button>
+        </div>
+      </div>
+
+      <aside class="card summary pop" aria-live="polite">
+        <h3>Resumo</h3>
+        <div id="sumRows"></div>
+        <div class="sum-total"><span style="font-weight:700">Total</span><b id="sumTotal">R$ 0</b></div>
+        <p class="sum-note" id="sumTime">Duração estimada: —</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IDADE PET ============ -->
+<style>
+.age{background:var(--b);border-block:var(--bd);color:var(--w)}
+.age h2 .mark{background:var(--y);color:var(--k)}
+.age-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.age-ctrl{padding:32px;color:var(--k)}
+.toggle{display:inline-flex;border:var(--bd);border-radius:100px;overflow:hidden;margin-bottom:24px;background:var(--w)}
+.toggle button{padding:10px 20px;font-weight:700;min-height:44px}
+.toggle button.on{background:var(--k);color:var(--y)}
+.age-ctrl label{font-weight:700;display:flex;justify-content:space-between;margin:18px 0 10px}
+.age-ctrl label b{font-family:var(--disp);font-weight:400;font-size:22px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:16px;border:var(--bd);border-radius:100px;background:linear-gradient(90deg,var(--p) var(--v,30%),var(--w) var(--v,30%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:var(--y);border:var(--bd);box-shadow:var(--sh-s);cursor:grab}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--y);border:var(--bd);cursor:grab}
+.age-out{text-align:center}
+.age-out .num{font-family:var(--disp);font-size:clamp(110px,16vw,220px);line-height:.85;color:var(--y);-webkit-text-stroke:3px var(--k);text-shadow:8px 8px 0 var(--k);display:inline-block}
+.age-out .unit{font-family:var(--disp);text-transform:uppercase;font-size:clamp(22px,2.6vw,32px);margin-top:16px}
+.age-out .phase{display:inline-block;margin-top:18px;background:var(--w);color:var(--k);border:var(--bd);border-radius:100px;padding:8px 18px;font-weight:700;box-shadow:var(--sh-s)}
+.age-out .tip{max-width:400px;margin:16px auto 0;font-size:16px}
+@media (max-width:920px){.age-grid{grid-template-columns:1fr}}
+</style>
+<section class="sec age" id="idade">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="pop">Quantos anos ele<br>tem em <span class="mark">idade humana?</span></h2>
+      <p class="pop">Brinque com a calculadora e descubra a fase da vida do seu pet. Os cuidados mudam com a idade, e o banho também.</p></div>
+    <div class="age-grid">
+      <div class="card age-ctrl pop">
+        <div class="toggle" id="ageSp"><button class="on" data-v="dog">🐶 Cachorro</button><button data-v="cat">🐱 Gato</button></div>
+        <div class="toggle" id="ageSz" style="margin-left:6px"><button data-v="0">P</button><button class="on" data-v="1">M</button><button data-v="2">G</button></div>
+        <label for="ageR">Idade do pet <b id="ageV">3 anos</b></label>
+        <input type="range" id="ageR" min="1" max="18" value="3">
+      </div>
+      <div class="age-out pop"><span class="num" id="ageN">28</span><p class="unit">anos humanos</p><span class="phase" id="agePh">Adulto jovem</span><p class="tip" id="ageTip"></p></div>
+    </div>
+    <p style="font-size:13px;margin-top:30px;opacity:.85">Estimativa aproximada e divertida. Para a saúde do seu pet, consulte sempre um veterinário.</p>
+  </div>
+</section>
+
+<!-- ============ PACOTES ============ -->
+<style>
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.pack{padding:30px;display:flex;flex-direction:column;position:relative;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.pack:hover{transform:translateY(-6px) rotate(.6deg)}
+.pack:nth-child(2){background:var(--m);transform:rotate(-1.5deg)}
+.pack:nth-child(2):hover{transform:translateY(-6px) rotate(-.5deg)}
+.pack .flag{position:absolute;top:-18px;right:20px;background:var(--p);border:var(--bd);border-radius:100px;padding:5px 14px;font-weight:700;font-size:14px;box-shadow:var(--sh-s);transform:rotate(4deg)}
+.pack h3{font-size:30px}
+.pack .pp{font-family:var(--disp);font-size:52px;margin:18px 0 2px;white-space:nowrap}
+.pack .pp small{font-family:var(--sans);font-size:15px;font-weight:700}
+.pack .save{font-weight:700;font-size:14px}
+.pack ul{list-style:none;margin:20px 0 26px;flex:1;display:grid;gap:8px}
+.pack li::before{content:"✔ ";font-weight:700}
+.pack .btn{justify-content:center}
+@media (max-width:920px){.packs{grid-template-columns:1fr}.pack:nth-child(2){transform:none}}
+</style>
+<section class="sec" id="pacotes">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="pop">Pacotes que<br><span class="mark" style="background:var(--o)">economizam</span></h2><p class="pop">Para quem é cliente fiel. Valores para porte pequeno; médio e grande têm ajuste no agendamento.</p></div>
+    <div class="packs" id="packs"></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<style>
+.faq{display:grid;gap:14px;max-width:880px}
+.faq details{background:var(--w);border:var(--bd);border-radius:18px;box-shadow:var(--sh-s);transition:box-shadow .15s}
+.faq details[open]{box-shadow:var(--sh);background:#FFFBEA}
+.faq summary{list-style:none;cursor:pointer;padding:20px 22px;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:36px;height:36px;border:var(--bd);border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--disp);background:var(--y);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--p)}
+.faq details p{padding:0 22px 22px;font-size:16px}
+</style>
+<section class="sec" id="duvidas" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="pop">Perguntas<br><span class="mark" style="background:var(--y)">frequentes</span></h2></div>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<style>
+.foot{background:var(--k);color:var(--w);padding:80px 0 30px;border-top:var(--bd)}
+.cta-big{background:var(--y);color:var(--k);border:var(--bd);border-radius:28px;box-shadow:10px 10px 0 var(--p);padding:clamp(28px,5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta-big h2{font-size:clamp(34px,5vw,64px)}
+.foot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin-top:70px}
+.foot-grid h4{font-family:var(--disp);font-weight:400;text-transform:uppercase;color:var(--y);font-size:18px;margin-bottom:10px}
+.foot-grid p,.foot-grid a{font-size:15px;opacity:.85;display:block;line-height:1.7}
+.foot-grid a:hover{opacity:1;color:var(--p)}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:50px;padding-top:22px;border-top:2px dashed rgba(255,255,255,.25);font-size:13px;opacity:.7}
+.foot-bottom a{text-decoration:underline}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:64px;height:64px;border-radius:50%;background:var(--m);border:var(--bd);box-shadow:var(--sh-s);display:grid;place-items:center;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.wa-float:hover{transform:scale(1.1) rotate(-8deg)}
+@media (max-width:920px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cta-big"><h2>Bora deixar seu<br>pet cheiroso?</h2><a href="#agendar" class="btn">Agendar agora →</a></div>
+    <div class="foot-grid">
+      <div><h4>Patota Pet</h4><p>Banho, tosa e chamego para cães e gatos. Marca fictícia para demonstração.</p></div>
+      <div><h4>Endereço</h4><p>Rua das Margaridas, 88<br>Jardim, Santo André - SP</p></div>
+      <div><h4>Horário</h4><p>Seg a sex: 8h às 18h<br>Sábado: 8h às 14h</p></div>
+      <div><h4>Contato</h4><a href="#" id="waFoot" target="_blank" rel="noopener">WhatsApp: (11) 94654-5388</a><p>Instagram: @patotapet</p></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Patota Pet</span><span>Site por <a href="https://mukadev.netlify.app" target="_blank" rel="noopener">MukaDev</a></span></div>
+  </div>
+</footer>
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#111"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 000-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.1 5.1 0 001.1 2.7 11.7 11.7 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+{
+const WA='5511946545388';
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const brl=n=>'R$ '+n.toLocaleString('pt-BR');
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* menu */
+const links=$('#links'), mb=$('#menuBtn');
+mb.addEventListener('click',()=>{const o=links.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'×':'≡';});
+$$('#links a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');mb.textContent='≡';}));
+
+/* ticker */
+const words=['Banho cheiroso','Tosa na tesoura','Hidratação','Táxi dog','Foto no WhatsApp','Sem gaiola','Muito chamego'];
+$('#tick').innerHTML=[...words,...words].map(w=>`<span>${w} ✦</span>`).join('');
+
+/* ===== STICKERS ===== */
+const STK=[
+ {x:8,y:8,w:34,r:-10,svg:`<svg viewBox="0 0 120 120"><circle cx="60" cy="64" r="44" fill="#FFD23F" stroke="#111" stroke-width="5"/><ellipse cx="22" cy="44" rx="16" ry="28" fill="#FF8A3D" stroke="#111" stroke-width="5" transform="rotate(20 22 44)"/><ellipse cx="98" cy="44" rx="16" ry="28" fill="#FF8A3D" stroke="#111" stroke-width="5" transform="rotate(-20 98 44)"/><circle cx="44" cy="58" r="6" fill="#111"/><circle cx="76" cy="58" r="6" fill="#111"/><ellipse cx="60" cy="76" rx="10" ry="7" fill="#111"/><path d="M50 88q10 8 20 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M56 92q4 12 8 0" fill="#FF7AB8" stroke="#111" stroke-width="3"/></svg>`},
+ {x:56,y:6,w:32,r:8,svg:`<svg viewBox="0 0 120 120"><path d="M22 30l14 26M98 30l-14 26" stroke="#111" stroke-width="5"/><path d="M18 22l26 30H18zM102 22L76 52h26z" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/><circle cx="60" cy="68" r="42" fill="#fff" stroke="#111" stroke-width="5"/><path d="M40 62q6-8 12 0M68 62q6-8 12 0" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M56 74l4 4 4-4z" fill="#FF7AB8" stroke="#111" stroke-width="3"/><path d="M14 72h22M14 82h22M84 72h22M84 82h22" stroke="#111" stroke-width="3"/></svg>`},
+ {x:10,y:58,w:36,r:-18,svg:`<svg viewBox="0 0 140 70"><path d="M30 18a14 14 0 10-6 26 14 14 0 1010 18h72a14 14 0 1010-18 14 14 0 10-6-26 14 14 0 00-12 8H42a14 14 0 00-12-8z" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/></svg>`},
+ {x:58,y:52,w:30,r:12,cls:'wig',svg:`<svg viewBox="0 0 120 120"><path d="M60 6l14 30 32 4-24 22 6 32-28-16-28 16 6-32L14 40l32-4z" fill="#FF7AB8" stroke="#111" stroke-width="5" stroke-linejoin="round"/><text x="60" y="66" text-anchor="middle" font-family="Archivo Black,Impact,sans-serif" font-size="14" fill="#111">100%</text><text x="60" y="78" text-anchor="middle" font-family="Archivo Black,Impact,sans-serif" font-size="8" fill="#111">CHEIROSO</text></svg>`},
+ {x:36,y:34,w:28,r:-4,svg:`<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#3DDC97" stroke="#111" stroke-width="5"/><g fill="#111"><ellipse cx="60" cy="72" rx="18" ry="15"/><circle cx="34" cy="52" r="8"/><circle cx="86" cy="52" r="8"/><circle cx="47" cy="34" r="8"/><circle cx="73" cy="34" r="8"/></g></svg>`},
+ {x:66,y:30,w:22,r:20,svg:`<svg viewBox="0 0 100 100"><rect x="30" y="10" width="40" height="22" rx="4" fill="#4D7CFE" stroke="#111" stroke-width="5"/><rect x="18" y="30" width="64" height="62" rx="14" fill="#FFD23F" stroke="#111" stroke-width="5"/><circle cx="40" cy="56" r="6" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="58" cy="68" r="9" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="62" cy="46" r="4" fill="#fff" stroke="#111" stroke-width="3"/></svg>`},
+ {x:30,y:78,w:24,r:-8,svg:`<svg viewBox="0 0 100 60"><path d="M50 30L14 10v40zM50 30l36-20v40z" fill="#FF8A3D" stroke="#111" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="30" r="9" fill="#FFD23F" stroke="#111" stroke-width="4"/></svg>`}
+];
+const board=$('#board'); let zTop=5;
+STK.forEach(s=>{
+  const el=document.createElement('div'); el.className='stk'+(s.cls?' '+s.cls:'');
+  el.style.cssText=`left:${s.x}%;top:${s.y}%;width:${s.w}%;aspect-ratio:${s.svg.includes('0 0 140 70')?'2/1':s.svg.includes('0 0 100 60')?'5/3':'1/1'};transform:rotate(${s.r}deg)`;
+  el.innerHTML=s.svg; board.appendChild(el);
+  let sx,sy,ox,oy,id=null;
+  el.addEventListener('pointerdown',e=>{id=e.pointerId;el.setPointerCapture(id);el.classList.add('drag');el.style.zIndex=++zTop;
+    const b=board.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=el.offsetLeft/b.width*100;oy=el.offsetTop/b.height*100;$('.board-hint').style.opacity=0;});
+  el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const b=board.getBoundingClientRect();
+    let nx=ox+(e.clientX-sx)/b.width*100, ny=oy+(e.clientY-sy)/b.height*100;
+    nx=Math.max(-10,Math.min(100-s.w+10,nx)); ny=Math.max(-10,Math.min(90,ny));
+    el.style.left=nx+'%'; el.style.top=ny+'%'; el.style.transform=`rotate(${s.r+(e.clientX-sx)*.05}deg)`;});
+  const up=e=>{if(e.pointerId!==id)return;id=null;el.classList.remove('drag');el.style.transform=`rotate(${s.r}deg)`;};
+  el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
+});
+
+/* ===== SERVICES ===== */
+const SVC=[
+ {i:'🛁',c:'var(--y)',n:'Banho',d:'Shampoo e condicionador para o tipo de pelo, secagem calma e escovação.',p:50,t:'60 min'},
+ {i:'✂️',c:'var(--p)',n:'Tosa completa',d:'Na máquina ou na tesoura, no padrão da raça ou do jeitinho que você pedir.',p:90,t:'2 h'},
+ {i:'🌸',c:'var(--m)',n:'Tosa higiênica',d:'Patinhas, barriga e região íntima aparadas para mais conforto e limpeza.',p:65,t:'75 min'},
+ {i:'💧',c:'var(--b)',n:'Hidratação',d:'Máscara nutritiva que devolve brilho e maciez para pelos ressecados.',p:25,t:'+15 min'},
+ {i:'💅',c:'var(--o)',n:'Unhas & ouvidos',d:'Corte de unhas e limpeza de ouvidos com cuidado e petisco no final.',p:15,t:'+10 min'},
+ {i:'🚐',c:'var(--y)',n:'Táxi dog',d:'Buscamos e levamos seu pet em casa, com caixa de transporte higienizada.',p:20,t:'até 5 km'}
+];
+$('#svcGrid').innerHTML=SVC.map(s=>`<article class="card svc pop"><div class="svc-ico" style="background:${s.c}">${s.i}</div><h3>${s.n}</h3><p>${s.d}</p><div class="svc-foot"><small>${s.t}</small><span><small>a partir de </small><b>${brl(s.p)}</b></span></div></article>`).join('');
+
+/* ===== BEFORE / AFTER ===== */
+const cmp=$('#cmp'), after=$('#after'), handle=$('#handle');
+function setCmp(v){v=Math.max(0,Math.min(100,v));after.style.clipPath=`inset(0 0 0 ${v}%)`;handle.style.left=v+'%';cmp.setAttribute('aria-valuenow',Math.round(v));cmp._v=v;}
+setCmp(50);
+let cd=false;
+const cmpMove=e=>{const r=cmp.getBoundingClientRect();setCmp((e.clientX-r.left)/r.width*100);};
+cmp.addEventListener('pointerdown',e=>{cd=true;cmp.setPointerCapture(e.pointerId);cmpMove(e);});
+cmp.addEventListener('pointermove',e=>{if(cd)cmpMove(e);});
+cmp.addEventListener('pointerup',()=>cd=false);
+cmp.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')setCmp(cmp._v-5);if(e.key==='ArrowRight')setCmp(cmp._v+5);});
+
+/* ===== BOOKING ===== */
+const SIZES=[{n:'Pequeno',d:'até 10 kg',i:'🐕'},{n:'Médio',d:'10 a 25 kg',i:'🐕‍🦺'},{n:'Grande',d:'acima de 25 kg',i:'🦮'}];
+const BSVC=[
+ {n:'Banho',d:'Shampoo, secagem e escovação',p:[50,65,85],cat:70,min:60},
+ {n:'Banho + tosa higiênica',d:'O banho completo + patinhas e barriga',p:[65,80,100],cat:85,min:75},
+ {n:'Banho + tosa completa',d:'Visual novo, do focinho ao rabo',p:[90,110,140],cat:130,min:120}
+];
+const ADD=[{n:'Hidratação',p:25,min:15},{n:'Unhas & ouvidos',p:15,min:10},{n:'Escovação de dentes',p:15,min:10},{n:'Táxi dog',p:20,min:0}];
+const B={sp:null,sz:null,svc:null,add:new Set(),date:null,slot:null,tutor:'',pet:'',obs:''};
+try{const s=JSON.parse(localStorage.getItem('patota_b')||'null');if(s){B.tutor=s.tutor||'';B.pet=s.pet||'';B.sp=s.sp??null;B.sz=s.sz??null;}}catch(e){}
+let step=0;
+
+$('#optSpecies').innerHTML=[['dog','🐶','Cachorro'],['cat','🐱','Gato']].map(([v,i,n])=>`<button class="opt" data-v="${v}"><span class="big">${i}</span><b>${n}</b></button>`).join('');
+$('#optSize').innerHTML=SIZES.map((s,i)=>`<button class="opt" data-v="${i}"><span class="big">${s.i}</span><b>${s.n}</b><small>${s.d}</small></button>`).join('');
+const price=s=>B.sp==='cat'?s.cat:s.p[B.sz??0];
+function renderSvc(){
+  $('#optSvc').innerHTML=BSVC.map((s,i)=>`<button class="opt${B.svc===i?' on':''}" data-v="${i}"><span class="row"><b>${s.n}</b><span class="pr">${brl(price(s))}</span></span><small>${s.d} · ${s.min>=60?Math.floor(s.min/60)+'h'+(s.min%60?String(s.min%60).padStart(2,'0'):''):s.min+' min'}</small></button>`).join('');
+}
+$('#optAdd').innerHTML=ADD.map((a,i)=>`<button class="chip" data-v="${i}">+ ${a.n} · ${brl(a.p)}</button>`).join('');
+
+// dates: next 12 days except sundays
+const DOW=['dom','seg','ter','qua','qui','sex','sáb'], MON=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const days=[]; {const d=new Date();d.setHours(0,0,0,0);while(days.length<12){d.setDate(d.getDate()+1);if(d.getDay()!==0)days.push(new Date(d));}}
+$('#optDate').innerHTML=days.map((d,i)=>`<button class="date" data-v="${i}"><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></button>`).join('');
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h;};
+function renderSlots(){
+  if(B.date===null){$('#optSlot').innerHTML='<p style="grid-column:1/-1;font-weight:700">Escolha um dia primeiro 👆</p>';return;}
+  const d=days[B.date]; const end=d.getDay()===6?13:17; const out=[];
+  for(let h=8;h<=end;h++){const lbl=h+':00';const busy=hash(d.toDateString()+lbl)%3===0;out.push(`<button class="slot${B.slot===lbl?' on':''}" data-v="${lbl}" ${busy?'disabled aria-label="'+lbl+' ocupado"':''}>${lbl}</button>`);}
+  $('#optSlot').innerHTML=out.join('');
+}
+const fmtDate=d=>`${DOW[d.getDay()]}, ${d.getDate()} de ${MON[d.getMonth()]}`;
+
+function total(){if(B.svc===null)return 0;let t=price(BSVC[B.svc]);B.add.forEach(i=>t+=ADD[i].p);return t;}
+function mins(){if(B.svc===null)return 0;let m=BSVC[B.svc].min;B.add.forEach(i=>m+=ADD[i].min);return m;}
+function renderSummary(){
+  const rows=[
+    ['Pet',B.sp?(B.sp==='dog'?'Cachorro':'Gato')+(B.sp==='dog'&&B.sz!==null?' · '+SIZES[B.sz].n.toLowerCase():''):'—'],
+    ['Serviço',B.svc!==null?BSVC[B.svc].n:'—'],
+    ['Extras',B.add.size?[...B.add].map(i=>ADD[i].n).join(', '):'—'],
+    ['Quando',B.date!==null?fmtDate(days[B.date])+(B.slot?' às '+B.slot:''):'—']
+  ];
+  $('#sumRows').innerHTML=rows.map(([a,b])=>`<div class="sum-row"><span>${a}</span><span>${b}</span></div>`).join('');
+  $('#sumTotal').textContent=brl(total());
+  const m=mins(); $('#sumTime').textContent='Duração estimada: '+(m?(m>=60?Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):''):m+' min'):'—');
+}
+function sync(){
+  $$('#optSpecies .opt').forEach(b=>b.classList.toggle('on',b.dataset.v===B.sp));
+  const isCat=B.sp==='cat'; $('#optSize').style.display=isCat?'none':''; $('#sizeQ').style.display=isCat?'none':'';
+  $$('#optSize .opt').forEach(b=>b.classList.toggle('on',+b.dataset.v===B.sz));
+  renderSvc();
+  $$('#optAdd .chip').forEach(b=>b.classList.toggle('on',B.add.has(+b.dataset.v)));
+  $$('#optDate .date').forEach(b=>b.classList.toggle('on',+b.dataset.v===B.date));
+  renderSlots(); renderSummary();
+}
+function go(n){
+  step=n; $$('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+  $$('#stepper span').forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('done',i<n);});
+  $('#navRow').style.display=n===4?'none':''; $('#prev').style.visibility=n===0?'hidden':'visible';
+  $('#next').textContent=n===3?'Confirmar no WhatsApp →':'Continuar →'; $('#err').textContent='';
+  if(n===3){$('#fTutor').value=B.tutor;$('#fPet').value=B.pet;$('#fObs').value=B.obs;}
+}
+function validate(){
+  if(step===0){if(!B.sp)return 'Escolha se é cachorro ou gato.';if(B.sp==='dog'&&B.sz===null)return 'Escolha o porte do seu cachorro.';}
+  if(step===1&&B.svc===null)return 'Escolha um serviço.';
+  if(step===2){if(B.date===null)return 'Escolha um dia.';if(!B.slot)return 'Escolha um horário livre.';}
+  if(step===3){B.tutor=$('#fTutor').value.trim();B.pet=$('#fPet').value.trim();B.obs=$('#fObs').value.trim();if(!B.tutor)return 'Conta pra gente seu nome.';if(!B.pet)return 'Qual o nome do pet?';}
+  return '';
+}
+function message(){
+  const L=[`Olá, Patota Pet! Quero agendar:`,``,`🐾 Pet: ${B.pet} (${B.sp==='dog'?'cachorro '+SIZES[B.sz].n.toLowerCase():'gato'})`,`✂️ Serviço: ${BSVC[B.svc].n}`];
+  if(B.add.size)L.push(`➕ Extras: ${[...B.add].map(i=>ADD[i].n).join(', ')}`);
+  L.push(`📅 ${fmtDate(days[B.date])} às ${B.slot}`,`💰 Total estimado: ${brl(total())}`,`👤 Tutor: ${B.tutor}`);
+  if(B.obs)L.push(`📝 Obs.: ${B.obs}`);
+  return L.join('\n');
+}
+$('#next').addEventListener('click',()=>{
+  const e=validate(); if(e){$('#err').textContent=e;return;}
+  if(step===3){
+    try{localStorage.setItem('patota_b',JSON.stringify({tutor:B.tutor,pet:B.pet,sp:B.sp,sz:B.sz}));}catch(err){}
+    const url=wa(message()); $('#waAgain').href=url; window.open(url,'_blank','noopener'); go(4); confetti(); return;
+  }
+  go(step+1);
+});
+$('#prev').addEventListener('click',()=>go(Math.max(0,step-1)));
+$('#restart').addEventListener('click',()=>{B.svc=null;B.add.clear();B.date=null;B.slot=null;B.obs='';sync();go(0);});
+document.addEventListener('click',e=>{
+  const o=e.target.closest('#optSpecies .opt');if(o){B.sp=o.dataset.v;if(B.sp==='cat')B.sz=null;sync();}
+  const z=e.target.closest('#optSize .opt');if(z){B.sz=+z.dataset.v;sync();}
+  const s=e.target.closest('#optSvc .opt');if(s){B.svc=+s.dataset.v;sync();}
+  const a=e.target.closest('#optAdd .chip');if(a){const v=+a.dataset.v;B.add.has(v)?B.add.delete(v):B.add.add(v);sync();}
+  const d=e.target.closest('#optDate .date');if(d){B.date=+d.dataset.v;B.slot=null;sync();}
+  const t=e.target.closest('#optSlot .slot');if(t&&!t.disabled){B.slot=t.dataset.v;sync();}
+  if(o||z||s||a||d||t)$('#err').textContent='';
+});
+sync(); go(0);
+
+function confetti(){
+  if(reduced)return; const cols=['#FFD23F','#FF7AB8','#4D7CFE','#3DDC97','#FF8A3D'];
+  for(let i=0;i<70;i++){const c=document.createElement('i');const sz=8+Math.random()*10;
+    c.style.cssText=`position:fixed;z-index:99;left:${Math.random()*100}vw;top:-20px;width:${sz}px;height:${sz*(Math.random()>.5?1:.5)}px;background:${cols[i%5]};border:2px solid #111;border-radius:${Math.random()>.5?'50%':'2px'};pointer-events:none`;
+    document.body.appendChild(c);
+    c.animate([{transform:'translateY(0) rotate(0)'},{transform:`translate(${(Math.random()-.5)*200}px,${innerHeight+60}px) rotate(${Math.random()*720}deg)`}],{duration:1600+Math.random()*1400,easing:'cubic-bezier(.3,.6,.6,1)'}).onfinish=()=>c.remove();}
+}
+
+/* ===== AGE CALC ===== */
+let aSp='dog', aSz=1;
+function calcAge(y){
+  if(aSp==='cat') return y===1?15:y===2?24:24+(y-2)*4;
+  const k=[5,6,7][aSz]; return y===1?15:y===2?24:24+(y-2)*k;
+}
+function phase(y,h){
+  if(h<20)return['Filhote cheio de energia 🍼','Banhos curtos e produtos suaves ajudam a acostumar desde cedo.'];
+  if(h<40)return['Adulto jovem 💪','Fase de brincar muito e se sujar mais: banho a cada 15 dias é uma boa média.'];
+  if(h<60)return['Adulto maduro 😎','Hidratação ajuda a manter a pele e os pelos saudáveis nessa fase.'];
+  return['Melhor idade 👴','Banhos com água morna, secagem tranquila e muito cuidado com as articulações.'];
+}
+let aRaf; function updAge(){
+  const y=+$('#ageR').value, h=calcAge(y); $('#ageV').textContent=y+(y>1?' anos':' ano');
+  $('#ageR').style.setProperty('--v',((y-1)/17*100)+'%');
+  const [p,t]=phase(y,h); $('#agePh').textContent=p; $('#ageTip').textContent=t;
+  const el=$('#ageN'), from=+el.textContent||0, t0=performance.now(); cancelAnimationFrame(aRaf);
+  (function s(n){const k=Math.min(1,(n-t0)/350);el.textContent=Math.round(from+(h-from)*k);if(k<1)aRaf=requestAnimationFrame(s);})(t0);
+  $('#ageSz').style.display=aSp==='cat'?'none':'';
+}
+$('#ageR').addEventListener('input',updAge);
+$$('#ageSp button').forEach(b=>b.addEventListener('click',()=>{aSp=b.dataset.v;$$('#ageSp button').forEach(x=>x.classList.toggle('on',x===b));updAge();}));
+$$('#ageSz button').forEach(b=>b.addEventListener('click',()=>{aSz=+b.dataset.v;$$('#ageSz button').forEach(x=>x.classList.toggle('on',x===b));updAge();}));
+updAge();
+
+/* ===== PACKS ===== */
+const PK=[
+ {n:'Cheirinho',p:180,s:'Economize R$ 20',f:['4 banhos no mês','Escovação em todos','Válido por 45 dias']},
+ {n:'Patota VIP',p:320,s:'Economize R$ 60',flag:'O queridinho',f:['4 banhos + 1 tosa completa','Hidratação em todos','Táxi dog com 50% off','Perfume premium']},
+ {n:'Tosa em dia',p:160,s:'Economize R$ 20',f:['2 banhos + tosa completa','Unhas e ouvidos inclusos','Válido por 60 dias']}
+];
+$('#packs').innerHTML=PK.map(k=>`<div class="card pack pop">${k.flag?`<span class="flag">${k.flag}</span>`:''}<h3>${k.n}</h3><div class="pp">${brl(k.p)}<small> /pacote</small></div><span class="save">${k.s}</span><ul>${k.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${k.flag?'':'y'}" href="${wa(`Olá, Patota Pet! Tenho interesse no pacote ${k.n} (${brl(k.p)}).`)}" target="_blank" rel="noopener">Quero esse →</a></div>`).join('');
+
+/* ===== FAQ ===== */
+const FAQ=[
+ ['Meu pet fica preso em gaiola?','Não. Os pets esperam em um espaço aberto e acolchoado, sempre com alguém de olho. Gaiola só para transporte, se você preferir.'],
+ ['Quanto tempo demora?','Um banho leva em média 1 hora e a tosa completa cerca de 2 horas. Avisamos pelo WhatsApp quando estiver pronto.'],
+ ['Vocês atendem gatos?','Sim! Gatos têm horários próprios, em um ambiente separado e mais silencioso para não estressar.'],
+ ['Preciso levar alguma coisa?','Só a carteirinha de vacinação atualizada na primeira visita. Coleira e guia ajudam na chegada.'],
+ ['E se eu precisar remarcar?','Sem problemas: é só avisar pelo WhatsApp com até 2 horas de antecedência.']
+];
+$('#faq').innerHTML=FAQ.map(([q,a],i)=>`<details class="pop"${i===0?' open':''}><summary>${q}<i>+</i></summary><p>${a}</p></details>`).join('');
+
+/* links */
+const hi='Olá, Patota Pet! Queria tirar uma dúvida.'; $('#waFoot').href=wa(hi); $('#waFloat').href=wa(hi);
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+$$('.pop').forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+'ms';io.observe(el);});
+}
+</script>
+</body>
+</html>
